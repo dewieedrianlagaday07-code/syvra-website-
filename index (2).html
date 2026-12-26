@@ -1,0 +1,1977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SYVRA — Official Website | Design by: Dewie Edrian Lagaday</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com" onerror="window.__tailwindFailed=true"></script>
+  <!-- Google Fonts: Inter & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <!-- Optional Lucide Icons (non-blocking; inline SVG icons are primary for offline reliability) -->
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            oliveDark: '#1d260c',
+            oliveBase: '#263110',
+            oliveMid: '#3b4a1e',
+            creamBg: '#f2eadb',
+            creamCard: '#e8dec9',
+            limeAccent: '#7cb342',
+            limeSoft: '#9ccc65',
+            inkDark: '#1f2612',
+            inkMuted: '#5b634b'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: #f2eadb;
+      color: #1f2612;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .drawer-backdrop { transition: opacity 0.25s ease; }
+    .drawer-panel { transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    .project-card img { transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    .project-card:hover img { transform: scale(1.05); }
+
+    .hero-arch-bg {
+      background:
+        radial-gradient(circle at 82% 28%, rgba(124, 179, 66, 0.24), transparent 46%),
+        radial-gradient(circle at 15% 88%, rgba(156, 204, 101, 0.16), transparent 42%),
+        linear-gradient(145deg, #2d3b14 0%, #1d260c 58%, #141a08 100%);
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .syvra-icon {
+      width: 1em;
+      height: 1em;
+      display: inline-block;
+      vertical-align: -0.125em;
+      flex-shrink: 0;
+    }
+
+    /* Offline / CDN-fallback layout & SYVRA theme */
+    .min-h-screen { min-height: 100vh; }
+    .flex { display: flex; }
+    .flex-col { flex-direction: column; }
+    .flex-1 { flex: 1 1 0%; }
+    .flex-wrap { flex-wrap: wrap; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .items-end { align-items: flex-end; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+    .gap-5 { gap: 1.25rem; }
+    .gap-6 { gap: 1.5rem; }
+    .shrink-0 { flex-shrink: 0; }
+    .grid { display: grid; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hidden { display: none !important; }
+    .relative { position: relative; }
+    .fixed { position: fixed; }
+    .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+    .z-50 { z-index: 50; }
+    .w-full { width: 100%; }
+    .h-full { height: 100%; }
+    .max-w-5xl { max-width: 64rem; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-x-auto { overflow-x: auto; }
+    .overflow-y-auto { overflow-y: auto; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-3xl { border-radius: 1.5rem; }
+    .rounded-full { border-radius: 9999px; }
+    .rounded-b-\[2rem\] { border-bottom-left-radius: 2rem; border-bottom-right-radius: 2rem; }
+    .shadow-sm { box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
+    .shadow-md { box-shadow: 0 4px 10px rgba(0,0,0,0.12); }
+    .shadow-lg { box-shadow: 0 10px 20px rgba(0,0,0,0.16); }
+    .shadow-xl, .shadow-2xl { box-shadow: 0 18px 36px rgba(0,0,0,0.22); }
+    .bg-oliveDark { background-color: #1d260c; }
+    .bg-oliveBase { background-color: #263110; }
+    .bg-oliveMid { background-color: #3b4a1e; }
+    .bg-creamBg { background-color: #f2eadb; }
+    .bg-creamCard { background-color: #e8dec9; }
+    .bg-limeAccent { background-color: #7cb342; }
+    .text-creamBg { color: #f2eadb; }
+    .text-limeSoft { color: #9ccc65; }
+    .text-limeAccent { color: #7cb342; }
+    .text-inkDark { color: #1f2612; }
+    .text-inkMuted { color: #5b634b; }
+    .border { border: 1px solid rgba(38, 49, 16, 0.16); }
+    .border-t { border-top: 1px solid rgba(38, 49, 16, 0.16); }
+    .border-l-4 { border-left: 4px solid #7cb342; }
+    .p-2 { padding: 0.5rem; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .p-6 { padding: 1.5rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+    .pb-6 { padding-bottom: 1.5rem; }
+    .pb-12 { padding-bottom: 3rem; }
+    .pt-4 { padding-top: 1rem; }
+    .pt-5 { padding-top: 1.25rem; }
+    .pt-6 { padding-top: 1.5rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mt-3 { margin-top: 0.75rem; }
+    .mt-4 { margin-top: 1rem; }
+    .mb-5 { margin-bottom: 1.25rem; }
+    .mb-6 { margin-bottom: 1.5rem; }
+    .mb-8 { margin-bottom: 2rem; }
+    .space-y-2 > * + * { margin-top: 0.5rem; }
+    .space-y-2\.5 > * + * { margin-top: 0.625rem; }
+    .space-y-3 > * + * { margin-top: 0.75rem; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+    .space-y-6 > * + * { margin-top: 1.5rem; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .uppercase { text-transform: uppercase; }
+    .tracking-wide { letter-spacing: 0.025em; }
+    .tracking-wider { letter-spacing: 0.05em; }
+    .text-center { text-align: center; }
+    .aspect-square { aspect-ratio: 1 / 1; }
+    .aspect-\[4\/3\] { aspect-ratio: 4 / 3; min-height: 260px; }
+    .object-cover { object-fit: cover; width: 100%; height: 100%; }
+    .object-contain { object-fit: contain; }
+    .transition { transition: all 0.2s ease; }
+
+    /* Carousel slide sizing even without Tailwind */
+    #carouselTrack {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.5s ease-out;
+    }
+    #carouselTrack > div {
+      min-width: 100%;
+      width: 100%;
+      height: 100%;
+      flex: 0 0 100%;
+      color: #f2eadb;
+    }
+    #carouselTrack h1, #carouselTrack h2, #carouselTrack p, #carouselTrack span {
+      color: #f2eadb;
+    }
+    #carouselTrack .text-limeSoft {
+      color: #9ccc65;
+    }
+    #heroCarousel button {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 10;
+    }
+    #prevSlide { left: 0.75rem; }
+    #nextSlide { right: 0.75rem; }
+
+    /* Studio tabs & buttons */
+    .studio-tab-btn {
+      padding: 0.5rem 1rem;
+      border-radius: 0.75rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      border: 1px solid rgba(38, 49, 16, 0.16);
+      cursor: pointer;
+    }
+    .studio-tab-btn.bg-oliveBase {
+      background-color: #263110;
+      color: #f2eadb;
+    }
+    .studio-tab-btn.bg-creamCard {
+      background-color: #e8dec9;
+      color: #1f2612;
+    }
+    #projectsGrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+    #storeGrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.25rem;
+    }
+    #drawerOverlay.flex, #productModal.flex, #merchFormModal.flex, #projectFormModal.flex, #lightboxModal.flex {
+      display: flex !important;
+    }
+    #drawerBackdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(29, 38, 12, 0.65);
+    }
+    #drawerPanel {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 18rem;
+      max-width: 85vw;
+      height: 100%;
+      background: #263110;
+      color: #f2eadb;
+      padding: 1.5rem;
+      z-index: 60;
+      transform: translateX(0);
+    }
+    #drawerOverlay.hidden #drawerPanel {
+      transform: translateX(100%);
+    }
+    .translate-x-full { transform: translateX(100%); }
+    .opacity-0 { opacity: 0; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-creamBg text-inkDark selection:bg-limeAccent selection:text-oliveDark">
+
+  <!-- TOP OLIVE HEADER & HERO WRAPPER -->
+  <div id="overview" class="bg-oliveBase rounded-b-[2rem] pb-6 shadow-xl">
+    <header class="max-w-5xl mx-auto px-4 sm:px-6 pt-4 pb-3 flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <a href="#overview" class="inline-flex items-center gap-2.5 group">
+          <span class="font-display text-2xl sm:text-3xl font-extrabold tracking-[0.14em] text-creamBg uppercase">SYVRA</span>
+        </a>
+        <p class="text-[11px] sm:text-xs text-creamBg/75 tracking-wide truncate mt-0.5">
+          Design by: <span class="text-limeSoft font-medium">Dewie Edrian Lagaday</span>
+        </p>
+      </div>
+      <button id="menuBtn" type="button" data-action="open-drawer" aria-label="Open navigation menu" class="p-2.5 rounded-xl bg-oliveMid/70 hover:bg-oliveMid active:scale-95 text-creamBg border border-creamBg/10 transition shrink-0">
+        <span data-syvra-icon="menu" class="text-xl"></span>
+      </button>
+    </header>
+
+    <!-- Hero Carousel Section -->
+    <section class="max-w-5xl mx-auto px-4 sm:px-6 mt-1">
+      <div id="heroCarousel" class="relative rounded-[1.5rem] overflow-hidden border border-creamBg/15 shadow-2xl aspect-[4/3] sm:aspect-[16/9] md:aspect-[21/10] hero-arch-bg select-none">
+        <div id="carouselTrack" class="flex h-full w-full transition-transform duration-500 ease-out">
+          <!-- Slide 1: SYVRA Signature Ribbon Banner -->
+          <div class="w-full h-full shrink-0 relative flex flex-col items-center justify-center px-6 text-center">
+            <div class="pointer-events-none absolute -right-14 -top-14 w-64 h-64 sm:w-80 sm:h-80 rounded-full border-[26px] border-oliveMid/55"></div>
+            <div class="pointer-events-none absolute -right-28 -top-28 w-80 h-80 sm:w-96 sm:h-96 rounded-full border-[22px] border-limeAccent/15"></div>
+            <div class="pointer-events-none absolute -left-16 -bottom-20 w-56 h-56 rounded-full bg-oliveMid/40 blur-sm"></div>
+            <svg class="w-28 h-20 sm:w-36 sm:h-24 drop-shadow-[0_12px_20px_rgba(0,0,0,0.55)] mb-2" viewBox="0 0 180 120" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="ribbonGrad" x1="15" y1="105" x2="160" y2="20" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#e5d7b8" />
+                  <stop offset="55%" stop-color="#f7f0e1" />
+                  <stop offset="100%" stop-color="#d4c39f" />
+                </linearGradient>
+                <linearGradient id="ribbonShadow" x1="65" y1="15" x2="120" y2="95" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#111707" stop-opacity="0.7" />
+                  <stop offset="100%" stop-color="#111707" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <path d="M26 102 C55 62, 76 16, 108 16 C130 16, 144 58, 158 102 L126 102 C116 72, 108 50, 96 46 C82 42, 64 78, 52 102 Z" fill="url(#ribbonGrad)" />
+              <path d="M84 23 C103 21, 118 44, 128 74 L106 74 C98 54, 91 39, 78 34 Z" fill="url(#ribbonShadow)" />
+            </svg>
+            <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-[0.26em] text-creamBg drop-shadow">SYVRA</h1>
+            <div class="flex items-center gap-3 mt-2">
+              <span class="h-px w-8 sm:w-14 bg-creamBg/40"></span>
+              <span class="text-[11px] sm:text-xs tracking-[0.28em] text-creamBg/90 uppercase font-medium">Creative Portfolio</span>
+              <span class="h-px w-8 sm:w-14 bg-creamBg/40"></span>
+            </div>
+            <p class="mt-3 text-xs sm:text-sm text-creamBg/75 bg-oliveDark/65 backdrop-blur-sm px-3.5 py-1 rounded-full border border-creamBg/10">
+              Design by: <span class="text-limeSoft font-semibold">Dewie Edrian Lagaday</span>
+            </p>
+          </div>
+
+          <!-- Slide 2: Brand Identity -->
+          <div class="w-full h-full shrink-0 relative flex flex-col items-center justify-center px-6 text-center">
+            <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_25%_25%,rgba(124,179,66,0.22),transparent_50%)]"></div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-limeAccent/20 border border-limeSoft/40 text-limeSoft text-xs font-semibold uppercase tracking-wider mb-3">
+              <span data-syvra-icon="sparkles"></span> Brand &amp; Identity
+            </span>
+            <h2 class="font-display text-2xl sm:text-4xl font-bold text-creamBg max-w-xl leading-tight">Sculpted Marks &amp; Tactile Systems</h2>
+            <p class="mt-2.5 text-xs sm:text-sm text-creamBg/80 max-w-md">Monograms, editorial covers, and cohesive visual languages built for lasting recall.</p>
+            <p class="mt-3 text-xs text-creamBg/65">Design by: <span class="text-limeSoft font-medium">Dewie Edrian Lagaday</span></p>
+          </div>
+
+          <!-- Slide 3: Illustration & Art -->
+          <div class="w-full h-full shrink-0 relative flex flex-col items-center justify-center px-6 text-center">
+            <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_75%_75%,rgba(242,234,219,0.14),transparent_50%)]"></div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-creamBg/15 border border-creamBg/25 text-creamBg text-xs font-semibold uppercase tracking-wider mb-3">
+              <span data-syvra-icon="palette"></span> Illustration &amp; Art
+            </span>
+            <h2 class="font-display text-2xl sm:text-4xl font-bold text-creamBg max-w-xl leading-tight">Atmosphere, Light &amp; Storytelling</h2>
+            <p class="mt-2.5 text-xs sm:text-sm text-creamBg/80 max-w-md">Add your own project images directly into the gallery and curate your SYVRA archive.</p>
+            <p class="mt-3 text-xs text-creamBg/65">Design by: <span class="text-limeSoft font-medium">Dewie Edrian Lagaday</span></p>
+          </div>
+        </div>
+
+        <button id="prevSlide" type="button" data-action="prev-slide" aria-label="Previous slide" class="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-oliveDark/65 hover:bg-oliveDark/90 active:scale-95 text-creamBg/90 flex items-center justify-center border border-creamBg/15 backdrop-blur-sm transition">
+          <span data-syvra-icon="chevron-left" class="text-lg"></span>
+        </button>
+        <button id="nextSlide" type="button" data-action="next-slide" aria-label="Next slide" class="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-oliveDark/65 hover:bg-oliveDark/90 active:scale-95 text-creamBg/90 flex items-center justify-center border border-creamBg/15 backdrop-blur-sm transition">
+          <span data-syvra-icon="chevron-right" class="text-lg"></span>
+        </button>
+      </div>
+
+      <div id="carouselDots" class="flex items-center justify-center gap-2.5 mt-4">
+        <button type="button" data-slide="0" aria-label="Slide 1" class="dot-btn w-6 h-2.5 rounded-full bg-limeAccent transition-all"></button>
+        <button type="button" data-slide="1" aria-label="Slide 2" class="dot-btn w-2.5 h-2.5 rounded-full bg-creamBg/35 hover:bg-creamBg/60 transition-all"></button>
+        <button type="button" data-slide="2" aria-label="Slide 3" class="dot-btn w-2.5 h-2.5 rounded-full bg-creamBg/35 hover:bg-creamBg/60 transition-all"></button>
+      </div>
+    </section>
+  </div>
+
+  <!-- STUDIO SECTION SWITCHER BAR -->
+  <div id="studioTabBar" class="max-w-5xl w-full mx-auto px-4 sm:px-6 pt-5">
+    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="SYVRA v2.0 sections">
+      <button type="button" data-studio-tab="portfolio" class="studio-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-oliveBase text-creamBg shadow transition shrink-0">Portfolio</button>
+      <button type="button" data-studio-tab="store" class="studio-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-creamCard text-inkDark border border-oliveBase/15 hover:bg-oliveBase/10 transition shrink-0">SYVRA Store</button>
+      <button type="button" data-studio-tab="commissions" class="studio-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-creamCard text-inkDark border border-oliveBase/15 hover:bg-oliveBase/10 transition shrink-0">Commissions</button>
+    </div>
+  </div>
+
+  <!-- MAIN PORTFOLIO CONTENT -->
+  <main id="portfolioMain" class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 pt-6 pb-12">
+    <section class="border-l-4 border-limeAccent pl-4 sm:pl-5 mb-8">
+      <h2 class="font-display text-2xl sm:text-4xl font-bold text-inkDark tracking-tight">A collection of visual ideas.</h2>
+      <p class="text-inkMuted text-sm sm:text-base mt-1">Selected works and creative projects</p>
+    </section>
+
+    <section id="works" class="scroll-mt-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <div class="flex items-center gap-2.5 border-l-4 border-limeAccent pl-3">
+          <h3 class="font-display text-lg sm:text-xl font-extrabold tracking-wider text-inkDark uppercase">MY WORKS</h3>
+          <span id="worksCount" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-creamCard text-oliveBase border border-oliveBase/15">3</span>
+        </div>
+        <div id="portfolioFilterPills" class="w-full flex flex-wrap gap-1.5 pt-1"></div>
+      </div>
+
+      <div id="projectsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
+
+      <div id="emptyState" class="hidden text-center py-14 px-4 rounded-2xl bg-creamCard/70 border border-dashed border-oliveBase/25">
+        <span data-syvra-icon="image-plus" class="text-4xl text-oliveMid mx-auto mb-2.5"></span>
+        <p class="font-display font-semibold text-inkDark">No projects yet</p>
+        <p class="text-sm text-inkMuted mt-1">No published portfolio items yet.</p>
+      </div>
+    </section>
+
+    <section id="about-designer" class="mt-12 scroll-mt-6 rounded-2xl bg-creamCard/80 border border-oliveBase/15 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <span class="text-[11px] font-bold uppercase tracking-widest text-limeAccent">Creative Direction</span>
+        <h3 class="font-display text-xl font-bold text-inkDark mt-0.5">Dewie Edrian Lagaday</h3>
+        <p class="text-sm text-inkMuted mt-1 max-w-xl">Designer behind <strong class="text-inkDark">SYVRA</strong> — crafting brand identities, editorial visuals, and curated digital portfolios.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- SYVRA STORE SECTION -->
+  <section id="storeSection" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 pt-6 pb-12">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-6 border-l-4 border-limeAccent pl-4">
+      <div>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-inkDark">SYVRA Store</h2>
+        <p class="text-sm text-inkMuted">Limited garments, structured caps &amp; studio editions</p>
+      </div>
+      <div id="storeCategoryPills" class="flex flex-wrap gap-1.5"></div>
+    </div>
+
+    <div id="storeGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+    <!-- SYVRA Store Facebook & Messenger Order Footer Bar -->
+    <div id="storeOrderFooter" class="mt-8 rounded-2xl bg-oliveBase text-creamBg border border-oliveBase/20 p-5 sm:p-6 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <p class="text-[11px] font-bold uppercase tracking-widest text-limeSoft">Direct Ordering</p>
+        <h3 class="font-display text-lg font-bold">Order via Facebook or Messenger</h3>
+        <p id="storeOrderNoteText" class="text-xs sm:text-sm text-creamBg/75">Send product name, size, and quantity.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+        <a id="storeFbPageLink" href="https://www.facebook.com/syvrastudio" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-oliveMid hover:bg-limeAccent hover:text-oliveDark text-creamBg text-xs sm:text-sm font-bold border border-creamBg/15 transition">
+          <span data-syvra-icon="external-link"></span> Order on Facebook
+        </a>
+        <a id="storeMessengerLink" href="https://m.me/syvrastudio" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-limeAccent hover:bg-limeSoft text-oliveDark text-xs sm:text-sm font-bold transition">
+          <span data-syvra-icon="message-circle"></span> Message on Messenger
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMISSIONS SECTION -->
+  <section id="commissionsSection" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 pt-6 pb-12">
+    <div class="border-l-4 border-limeAccent pl-4 mb-6">
+      <h2 class="font-display text-2xl sm:text-3xl font-bold text-inkDark">Design Commissions</h2>
+      <p class="text-sm text-inkMuted">Brand identity, graphic advertisements, posters, and merchandise artwork</p>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+      <div class="rounded-2xl bg-creamCard border border-oliveBase/15 p-3.5">
+        <p class="text-xs font-bold text-oliveBase">Brand Identity</p>
+        <p class="text-[11px] text-inkMuted mt-0.5">Logos, marks &amp; guides</p>
+      </div>
+      <div class="rounded-2xl bg-creamCard border border-oliveBase/15 p-3.5">
+        <p class="text-xs font-bold text-oliveBase">Advertisements</p>
+        <p class="text-[11px] text-inkMuted mt-0.5">Campaign &amp; social assets</p>
+      </div>
+      <div class="rounded-2xl bg-creamCard border border-oliveBase/15 p-3.5">
+        <p class="text-xs font-bold text-oliveBase">Poster Design</p>
+        <p class="text-[11px] text-inkMuted mt-0.5">Editorial &amp; event prints</p>
+      </div>
+      <div class="rounded-2xl bg-creamCard border border-oliveBase/15 p-3.5">
+        <p class="text-xs font-bold text-oliveBase">Merch Graphics</p>
+        <p class="text-[11px] text-inkMuted mt-0.5">Apparel &amp; packaging</p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+      <form id="commissionForm" class="lg:col-span-3 rounded-2xl bg-creamCard/90 border border-oliveBase/15 p-5 space-y-4 shadow-sm">
+        <h3 class="font-display text-lg font-bold text-inkDark">Submit Commission Request</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="block text-xs font-bold uppercase tracking-wider text-oliveBase">Client Name *
+            <input id="commClientName" type="text" required placeholder="Juan Dela Cruz" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-white/85 border border-oliveBase/20 text-sm outline-none focus:ring-2 focus:ring-limeAccent" />
+          </label>
+          <label class="block text-xs font-bold uppercase tracking-wider text-oliveBase">Contact (Email / IG) *
+            <input id="commContact" type="text" required placeholder="juan@email.com" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-white/85 border border-oliveBase/20 text-sm outline-none focus:ring-2 focus:ring-limeAccent" />
+          </label>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="block text-xs font-bold uppercase tracking-wider text-oliveBase">Service
+            <select id="commService" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-white/85 border border-oliveBase/20 text-sm outline-none focus:ring-2 focus:ring-limeAccent">
+              <option>Brand Identity &amp; Logo</option>
+              <option>Graphic Advertisement</option>
+              <option>Poster &amp; Editorial</option>
+              <option>Merchandise Graphics</option>
+            </select>
+          </label>
+          <label class="block text-xs font-bold uppercase tracking-wider text-oliveBase">Budget (PHP)
+            <input id="commBudget" type="text" placeholder="₱15,000" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-white/85 border border-oliveBase/20 text-sm outline-none focus:ring-2 focus:ring-limeAccent" />
+          </label>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="block text-xs font-bold uppercase tracking-wider text-oliveBase">Target Deadline
+            <input id="commDeadline" type="date" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-white/85 border border-oliveBase/20 text-sm outline-none focus:ring-2 focus:ring-limeAccent" />
+          </label>
+          <label class="block text-xs font-bold uppercase tracking-wider text-oliveBase">Reference Image
+            <input id="commRefFile" type="file" accept="image/*" class="mt-1 w-full text-xs text-inkMuted file:mr-2 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-oliveBase file:text-creamBg file:font-semibold" />
+          </label>
+        </div>
+        <label class="block text-xs font-bold uppercase tracking-wider text-oliveBase">Project Brief *
+          <textarea id="commBrief" rows="3" required placeholder="Describe deliverables, tone, and references..." class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-white/85 border border-oliveBase/20 text-sm outline-none focus:ring-2 focus:ring-limeAccent resize-none"></textarea>
+        </label>
+        <button type="submit" class="w-full py-3 rounded-xl bg-oliveBase hover:bg-oliveMid text-creamBg font-bold text-sm shadow transition">Send Commission Request</button>
+      </form>
+      <div class="lg:col-span-2 space-y-3">
+        <h3 class="font-display text-lg font-bold text-inkDark">Request Status Tracker</h3>
+        <div id="commissionTrackerList" class="space-y-3"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MY PROFILE PAGE -->
+  <section id="profilePage" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 pt-8 pb-12">
+    <div class="flex items-center justify-between gap-3 mb-6">
+      <div>
+        <p class="text-[11px] font-bold uppercase tracking-widest text-limeAccent">SYVRA / OWNER</p>
+        <h1 class="font-display text-3xl sm:text-4xl font-bold text-inkDark mt-1">My Profile</h1>
+      </div>
+      <button id="profileBackBtn" type="button" data-action="show-dashboard" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-oliveBase text-creamBg text-sm font-semibold">
+        <span data-syvra-icon="arrow-left"></span> Back
+      </button>
+    </div>
+
+    <div class="rounded-3xl overflow-hidden bg-oliveBase text-creamBg shadow-xl border border-oliveBase/15">
+      <div class="h-28 sm:h-36 bg-gradient-to-r from-oliveDark via-oliveMid to-limeAccent/70"></div>
+      <div class="px-5 sm:px-8 pb-7">
+        <div class="flex flex-col sm:flex-row sm:items-end gap-4 -mt-14">
+          <div class="relative shrink-0">
+            <img id="profileAvatar" alt="Owner profile picture" class="w-28 h-28 rounded-2xl object-cover border-4 border-oliveBase bg-creamCard shadow-xl" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%23e8dec9'/%3E%3Ccircle cx='100' cy='72' r='38' fill='%233b4a1e'/%3E%3Cpath d='M25 200c8-48 34-72 75-72s67 24 75 72' fill='%233b4a1e'/%3E%3C/svg%3E" />
+            
+          </div>
+          <div class="pb-1 min-w-0">
+            <p class="text-xs uppercase tracking-[0.2em] text-limeSoft font-semibold">Founder &amp; Creative Designer</p>
+            <h2 id="profileNameHeading" class="font-display text-2xl sm:text-3xl font-bold mt-1">Dewie Edrian Lagaday</h2>
+            <p id="profileRoleHeading" class="text-sm text-creamBg/70 mt-1">Founder of SYVRA</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+          <div class="rounded-2xl bg-oliveDark/45 border border-creamBg/10 p-5">
+            <h3 class="font-display text-lg font-bold mb-4">Profile Information</h3>
+            <form id="profileForm" class="space-y-3">
+              <label class="block text-xs text-creamBg/70">Full name<input id="profileNameInput" maxlength="80" class="mt-1 w-full rounded-xl bg-creamBg text-inkDark px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-limeAccent" value="Dewie Edrian Lagaday" / readonly></label>
+              <label class="block text-xs text-creamBg/70">Position / Occupation<input id="profileRoleInput" maxlength="80" class="mt-1 w-full rounded-xl bg-creamBg text-inkDark px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-limeAccent" value="Founder &amp; Creative Designer" / readonly></label>
+              <label class="block text-xs text-creamBg/70">Location<input id="profileLocationInput" maxlength="100" class="mt-1 w-full rounded-xl bg-creamBg text-inkDark px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-limeAccent" placeholder="Your location (optional)" / readonly></label>
+              <label class="block text-xs text-creamBg/70">About me<textarea id="profileAboutInput" rows="4" maxlength="500" class="mt-1 w-full rounded-xl bg-creamBg text-inkDark px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-limeAccent" readonly>I am the designer behind SYVRA, creating visual identities, digital artwork, and thoughtful design experiences.</textarea></label>
+              <label class="block text-xs text-creamBg/70">Skills<input id="profileSkillsInput" maxlength="200" class="mt-1 w-full rounded-xl bg-creamBg text-inkDark px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-limeAccent" value="Brand Identity, Logo Design, Editorial Design, Product Advertisement" / readonly></label>
+            </form>
+          </div>
+          <div class="rounded-2xl bg-oliveDark/45 border border-creamBg/10 p-5">
+            <h3 class="font-display text-lg font-bold mb-3">About the Owner</h3>
+            <p class="text-sm leading-7 text-creamBg/75">This profile introduces the creative mind behind SYVRA. Update your information and profile picture anytime to keep your portfolio personal and professional.</p>
+            <div class="mt-5 pt-5 border-t border-creamBg/10">
+              <p class="text-[11px] uppercase tracking-widest text-limeSoft font-bold mb-2">SYVRA</p>
+              <p class="font-display text-xl font-bold tracking-widest">CREATIVE PORTFOLIO</p>
+              <p class="text-xs text-creamBg/55 mt-2">A collection of visual ideas.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-oliveBase/15 py-6 px-4 text-center text-xs sm:text-sm text-inkMuted">
+    <p>© 2026 SYVRA • Design by: <span class="font-semibold text-inkDark">Dewie Edrian Lagaday</span></p>
+  </footer>
+
+  <!-- DRAWER MENU -->
+  <div id="drawerOverlay" class="fixed inset-0 z-50 hidden">
+    <div id="drawerBackdrop" data-action="close-drawer" class="drawer-backdrop fixed inset-0 bg-oliveDark/60 opacity-0"></div>
+    <aside id="drawerPanel" class="drawer-panel fixed top-0 right-0 h-full w-72 sm:w-80 bg-oliveBase text-creamBg shadow-2xl p-6 flex flex-col justify-between translate-x-full border-l border-creamBg/10">
+      <div>
+        <div class="flex items-center justify-between pb-5 border-b border-creamBg/15">
+          <div>
+            <p class="font-display text-xl font-extrabold tracking-[0.16em]">SYVRA</p>
+            <p class="text-[11px] text-limeSoft">Design by: Dewie Edrian Lagaday</p>
+          </div>
+          <button id="closeDrawerBtn" type="button" data-action="close-drawer" aria-label="Close navigation menu" class="p-2 rounded-lg hover:bg-oliveMid text-creamBg/80 hover:text-creamBg transition">
+            <span data-syvra-icon="x" class="text-lg"></span>
+          </button>
+        </div>
+        <nav class="mt-6 flex flex-col gap-1.5">
+          <a href="#overview" data-action="close-drawer" class="drawer-link flex items-center gap-3 px-3.5 py-3 rounded-xl hover:bg-oliveMid text-sm font-medium transition"><span data-syvra-icon="home" class="text-limeSoft"></span> Overview</a>
+          <button type="button" data-drawer-tab="portfolio" class="flex items-center gap-3 px-3.5 py-3 rounded-xl hover:bg-oliveMid text-sm font-medium text-left transition"><span data-syvra-icon="layout-grid" class="text-limeSoft"></span> My Works</button>
+          <a href="#about-designer" data-action="close-drawer" class="drawer-link flex items-center gap-3 px-3.5 py-3 rounded-xl hover:bg-oliveMid text-sm font-medium transition"><span data-syvra-icon="user-check" class="text-limeSoft"></span> About Designer — Dewie Edrian Lagaday</a>
+          <button id="drawerProfileBtn" type="button" data-action="show-profile" class="flex items-center gap-3 px-3.5 py-3 rounded-xl hover:bg-oliveMid text-sm font-medium text-left transition"><span data-syvra-icon="user-round" class="text-limeSoft"></span> My Profile</button>
+        </nav>
+      </div>
+      <div class="pt-5 border-t border-creamBg/15 space-y-2">
+        <button id="drawerStoreBtn" type="button" data-drawer-tab="store" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-oliveMid text-sm font-medium text-left transition"><span data-syvra-icon="shopping-bag" class="text-limeSoft"></span> SYVRA Store</button>
+        <button id="drawerCommissionsBtn" type="button" data-drawer-tab="commissions" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-oliveMid text-sm font-medium text-left transition"><span data-syvra-icon="briefcase" class="text-limeSoft"></span> Commissions</button>
+        <p class="text-[11px] text-center text-creamBg/55">© 2026 SYVRA • Dewie Edrian Lagaday</p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- PRODUCT DETAIL & ORDER INQUIRY MODAL -->
+  <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-oliveDark/80">
+    <div class="bg-creamBg text-inkDark rounded-2xl w-full max-w-lg shadow-2xl border border-oliveBase/20 overflow-hidden max-h-[92vh] flex flex-col">
+      <div class="bg-oliveBase text-creamBg px-5 py-4 flex items-center justify-between">
+        <h3 id="prodModalTitle" class="font-display text-lg font-bold">Product Detail</h3>
+        <button id="closeProdModalBtn" type="button" data-action="close-product-modal" class="p-1.5 rounded-lg hover:bg-oliveMid"><span data-syvra-icon="x" class="text-lg"></span></button>
+      </div>
+      <div class="p-5 space-y-4 overflow-y-auto no-scrollbar">
+        <img id="prodModalImg" src="" alt="" class="w-full h-52 object-cover rounded-xl bg-creamCard" />
+        <div class="flex items-center justify-between">
+          <span id="prodModalCat" class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-limeAccent/25 text-oliveBase"></span>
+          <span id="prodModalPrice" class="font-display text-xl font-extrabold text-oliveBase"></span>
+        </div>
+        <p id="prodModalDesc" class="text-sm text-inkMuted"></p>
+        <div class="rounded-xl bg-oliveBase/10 border border-oliveBase/15 p-3 space-y-2">
+          <p id="prodModalOrderSummary" class="text-xs font-semibold text-oliveBase">Quick Facebook Checkout</p>
+          <div class="flex flex-wrap gap-2">
+            <a id="modalFbPageLink" href="https://www.facebook.com/syvrastudio" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-oliveBase text-creamBg text-xs font-bold">
+              <span data-syvra-icon="external-link"></span> Order on Facebook
+            </a>
+            <a id="modalMessengerLink" href="https://m.me/syvrastudio" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-limeAccent text-oliveDark text-xs font-bold">
+              <span data-syvra-icon="message-circle"></span> Message on Messenger
+            </a>
+          </div>
+        </div>
+        
+        <form id="orderInquiryForm" class="pt-3 border-t border-oliveBase/15 space-y-3">
+          <p class="text-xs font-bold uppercase tracking-wider text-oliveBase">Order Inquiry</p>
+          <input id="inquiryName" type="text" required placeholder="Your name" class="w-full px-3.5 py-2 rounded-xl bg-white/85 border border-oliveBase/20 text-sm" />
+          <input id="inquiryContact" type="text" required placeholder="Email or mobile number" class="w-full px-3.5 py-2 rounded-xl bg-white/85 border border-oliveBase/20 text-sm" />
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-oliveBase hover:bg-oliveMid text-creamBg text-sm font-bold">Send Order Inquiry</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-oliveDark/85">
+    <div class="bg-creamBg text-inkDark rounded-2xl w-full max-w-2xl shadow-2xl border border-creamBg/20 overflow-hidden max-h-[92vh] flex flex-col">
+      <div class="relative bg-oliveDark flex items-center justify-center max-h-[58vh] overflow-hidden">
+        <img id="lightboxImg" src="" alt="" class="w-full h-full object-contain max-h-[58vh]" />
+        <button id="closeLightboxBtn" type="button" data-action="close-lightbox" aria-label="Close lightbox" class="absolute top-3 right-3 p-2 rounded-full bg-oliveDark/80 hover:bg-oliveDark text-creamBg border border-creamBg/20 transition"><span data-syvra-icon="x" class="text-lg"></span></button>
+      </div>
+      <div class="p-5 sm:p-6 overflow-y-auto no-scrollbar">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <span id="lightboxCategory" class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-limeAccent/25 text-oliveBase">Brand Identity</span>
+            <h3 id="lightboxTitle" class="font-display text-xl sm:text-2xl font-bold text-inkDark mt-1.5"></h3>
+          </div>
+          <div class="flex items-center gap-2">
+          </div>
+        </div>
+        <p id="lightboxDesc" class="text-sm text-inkMuted mt-3 leading-relaxed"></p>
+        <p class="text-xs text-inkMuted/80 mt-4 pt-3 border-t border-oliveBase/10">SYVRA Portfolio • Design by: <strong class="text-inkDark">Dewie Edrian Lagaday</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] hidden px-4 py-2.5 rounded-xl bg-oliveDark text-creamBg text-xs sm:text-sm font-medium shadow-xl border border-limeAccent/40">
+    <span id="toastText"></span>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'syvra_projects_v1';
+    const MERCH_KEY = 'syvra_merch_v2';
+    const COMM_KEY = 'syvra_commissions_v2';
+    const CAT_KEY = 'syvra_categories_v2';
+    const INQUIRY_KEY = 'syvra_inquiries_v2';
+    const STORE_SETTINGS_KEY = 'syvra_store_settings_v2';
+    const MERCH_CAT_KEY = 'syvra_merch_categories_v1';
+
+    const DB_NAME = 'syvra_portfolio_db';
+    const DB_VERSION = 2;
+    const DB_STORE = 'project_data';
+    const PROFILE_STORE = 'profile_data';
+    let projectDbPromise = null;
+
+    const FALLBACK_SVG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Crect width='600' height='600' fill='%23263110'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23f2eadb' font-family='sans-serif' font-size='36' font-weight='700'%3ESYVRA%3C/text%3E%3C/svg%3E";
+
+    function svgDataUrl(svg) {
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg.trim());
+    }
+
+    // Inline SVG icons so the UI renders cleanly even offline
+    const INLINE_ICONS = {
+      menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+      x: '<path d="M18 6L6 18M6 6l12 12"/>',
+      'chevron-left': '<path d="M15 18l-6-6 6-6"/>',
+      'chevron-right': '<path d="M9 18l6-6-6-6"/>',
+      'arrow-left': '<path d="M19 12H5M12 19l-7-7 7-7"/>',
+      plus: '<path d="M12 5v14M5 12h14"/>',
+      'plus-circle': '<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
+      home: '<path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+      'layout-grid': '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>',
+      'user-check': '<circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 11l2 2 4-4"/>',
+      'user-round': '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+      'shopping-bag': '<path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/>',
+      briefcase: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+      'sliders-horizontal': '<path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="10" cy="18" r="2"/>',
+      'rotate-ccw': '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
+      upload: '<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 20h16"/>',
+      'image-up': '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 15V7M8 11l4-4 4 4"/>',
+      'image-plus': '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 8v8M8 12h8"/>',
+      'maximize-2': '<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>',
+      pencil: '<path d="M17 3a2.8 2.8 0 1 1 4 4L7 21l-4 1 1-4z"/>',
+      'trash-2': '<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/>',
+      camera: '<path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3"/>',
+      save: '<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/>',
+      sparkles: '<path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/>',
+      palette: '<circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1.2"/><circle cx="15" cy="10" r="1.2"/><circle cx="12" cy="15.5" r="1.4"/>',
+      'external-link': '<path d="M14 3h7v7M10 14L21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/>',
+      'message-circle': '<path d="M21 11.5a8.5 8.5 0 0 1-12.7 7.4L3 20l1.2-4.8A8.5 8.5 0 1 1 21 11.5z"/>'
+    };
+
+    function renderIcons() {
+      document.querySelectorAll('[data-syvra-icon]').forEach((el) => {
+        const name = el.getAttribute('data-syvra-icon');
+        const paths = INLINE_ICONS[name];
+        if (!paths) return;
+        el.innerHTML = `<svg class="syvra-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+      });
+      try {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      } catch {}
+    }
+
+    // =========================================================================
+    // SYVRA OWNER PUBLISH CONFIG (Edit Projects, Store, Commissions & Links here)
+    // =========================================================================
+    const SYVRA_PUBLISHED_DATA = {
+      // Keep true so visitors always see your exact published links & profile
+      forcePublishedCatalog: true,
+      storeSettings: {
+        fbPageUrl: 'https://www.facebook.com/syvrastudio',
+        fbMessengerUrl: 'https://m.me/syvrastudio',
+        orderNote: 'Send product name, size, and quantity.'
+      },
+      profile: {
+        name: 'Dewie Edrian Lagaday',
+        role: 'Founder & Creative Designer',
+        location: '',
+        about: 'I am the designer behind SYVRA, creating visual identities, digital artwork, and thoughtful design experiences.',
+        skills: 'Brand Identity, Logo Design, Editorial Design, Product Advertisement'
+      }
+    };
+
+    const DEFAULT_PROJECTS = [
+      {
+        id: 'sample-m-logo',
+        title: 'Brushed Metal M Monogram',
+        category: 'Brand Identity',
+        description: 'Architectural metallic M emblem set against a tactile matte charcoal surface for SYVRA identity studies.',
+        image: svgDataUrl(`
+          <svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+            <defs>
+              <radialGradient id="bg1" cx="50%" cy="45%" r="65%">
+                <stop offset="0%" stop-color="#222521"/>
+                <stop offset="100%" stop-color="#0b0c0a"/>
+              </radialGradient>
+              <linearGradient id="metal" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="48%" stop-color="#cfd4cc"/>
+                <stop offset="100%" stop-color="#7c8279"/>
+              </linearGradient>
+            </defs>
+            <rect width="800" height="800" fill="url(#bg1)"/>
+            <path d="M180 610 V215 L400 435 L620 215 V610 H538 V378 L400 515 L262 378 V610 Z" fill="url(#metal)"/>
+            <polygon points="348,480 400,532 452,480 452,610 348,610" fill="#181b16" opacity="0.55"/>
+          </svg>
+        `)
+      },
+      {
+        id: 'sample-valley',
+        title: 'Golden Valley Horizon',
+        category: 'Illustration',
+        description: 'Painterly sunset landscape featuring rolling olive meadows, winding trails, and warm dusk skies.',
+        image: svgDataUrl(`
+          <svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+            <defs>
+              <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#e89c72"/>
+                <stop offset="55%" stop-color="#f5c99b"/>
+                <stop offset="100%" stop-color="#dce3b0"/>
+              </linearGradient>
+              <linearGradient id="hills" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#5d7832"/>
+                <stop offset="100%" stop-color="#253412"/>
+              </linearGradient>
+            </defs>
+            <rect width="800" height="800" fill="url(#sky)"/>
+            <path d="M0 440 Q180 330 390 430 T800 390 V800 H0 Z" fill="#6f7a58"/>
+            <path d="M0 500 Q240 420 470 515 T800 480 V800 H0 Z" fill="url(#hills)"/>
+            <path d="M460 800 Q430 660 510 560 L545 560 Q485 660 530 800 Z" fill="#c7b27c"/>
+          </svg>
+        `)
+      },
+      {
+        id: 'sample-portrait',
+        title: 'Solar Rim Editorial Portrait',
+        category: 'Editorial',
+        description: 'Minimalist high-contrast profile illustration anchored by a bold tangerine circle on warm cream.',
+        image: svgDataUrl(`
+          <svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+            <rect width="800" height="800" fill="#e6dcc9"/>
+            <circle cx="445" cy="365" r="205" fill="#f08a1d"/>
+            <path d="M250 325 H575 L545 255 L465 240 L435 195 L345 235 L270 295 Z" fill="#171d18"/>
+            <path d="M355 315 C355 240 495 240 520 330 L555 410 L515 440 L515 510 L430 530 L380 480 Z" fill="#171d18"/>
+            <path d="M210 800 Q290 610 420 565 L575 800 Z" fill="#171d18"/>
+          </svg>
+        `)
+      }
+    ];
+
+    const DEFAULT_MERCH = [
+      { id: 'm-tee', name: 'SYVRA Heavyweight Tee', category: 'T-shirts', price: 1250, description: '280 GSM brushed cream cotton tee with dark olive chest emblem.', image: svgDataUrl('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600"><rect width="600" height="600" fill="#263110"/><path d="M180 150 L250 120 L300 165 L350 120 L420 150 L470 250 L405 280 L390 240 L390 490 L210 490 L210 240 L195 280 L130 250 Z" fill="#f2eadb"/><text x="300" y="325" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="38" fill="#1d260c">SYVRA</text></svg>') },
+      { id: 'm-cap', name: 'SYVRA Structured Cap', category: 'Caps', price: 950, description: '6-panel olive twill cap with tonal embroidery and brass strap.', image: svgDataUrl('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600"><rect width="600" height="600" fill="#e8dec9"/><ellipse cx="300" cy="360" rx="190" ry="52" fill="#263110"/><path d="M150 350 C150 205 450 205 450 350 Z" fill="#3b4a1e"/><text x="300" y="310" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="34" fill="#f2eadb">SYVRA</text></svg>') },
+      { id: 'm-jacket', name: 'SYVRA Windbreaker Jacket', category: 'Windbreaker jackets', price: 2450, description: 'Water-resistant forest olive shell with subtle lime seam piping.', image: svgDataUrl('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600"><rect width="600" height="600" fill="#1d260c"/><path d="M190 140 L300 110 L410 140 L495 290 L430 330 L395 265 L395 500 L205 500 L205 265 L170 330 L105 290 Z" fill="#3b4a1e" stroke="#9ccc65" stroke-width="6"/><line x1="300" y1="115" x2="300" y2="500" stroke="#f2eadb" stroke-width="5"/></svg>') }
+    ];
+
+    const DEFAULT_COMMISSIONS = [
+      { id: 'c-101', client: 'Mara Santos', contact: 'mara@studio.ph', service: 'Brand Identity & Logo', budget: '₱18,000', deadline: '2027-01-18', brief: 'Monogram and packaging guidelines for artisan coffee.', status: 'In Review', refImage: '' }
+    ];
+
+    const DEFAULT_STORE_SETTINGS = {
+      fbPageUrl: 'https://www.facebook.com/syvrastudio',
+      fbMessengerUrl: 'https://m.me/syvrastudio',
+      orderNote: 'Send product name, size, and quantity.'
+    };
+
+    const DEFAULT_PROFILE = {
+      name: 'Dewie Edrian Lagaday',
+      role: 'Founder & Creative Designer',
+      location: '',
+      about: 'I am the designer behind SYVRA, creating visual identities, digital artwork, and thoughtful design experiences.',
+      skills: 'Brand Identity, Logo Design, Editorial Design, Product Advertisement',
+      image: ''
+    };
+
+    let projects = [...DEFAULT_PROJECTS];
+    let merchItems = [...DEFAULT_MERCH];
+    let commissions = [...DEFAULT_COMMISSIONS];
+    let orderInquiries = [];
+    let categories = ['Brand Identity', 'Illustration', 'Editorial', '3D & Motion', 'Photography'];
+    let merchCategories = ['T-shirts', 'Caps', 'Windbreaker jackets'];
+    let storeSettings = { ...DEFAULT_STORE_SETTINGS };
+    let ownerProfile = { ...DEFAULT_PROFILE };
+
+    let currentSlide = 0;
+    let activeStudioTab = 'portfolio';
+    let activePortfolioCategory = 'All';
+    let activeStoreCategory = 'All';
+    let activeLightboxId = null;
+    let activeProductId = null;
+    let pendingImageDataUrl = '';
+    let pendingCommRefDataUrl = '';
+    let pendingMerchImageDataUrl = '';
+    let toastTimer = null;
+
+    function compressImageDataUrl(dataUrl, maxDim = 900, quality = 0.78) {
+      return new Promise((resolve) => {
+        if (!dataUrl || dataUrl.startsWith('data:image/svg+xml')) return resolve(dataUrl);
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(1, maxDim / Math.max(img.width || 1, img.height || 1));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, Math.round((img.width || 1) * scale));
+          canvas.height = Math.max(1, Math.round((img.height || 1) * scale));
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          try {
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          } catch {
+            resolve(dataUrl);
+          }
+        };
+        img.onerror = () => resolve(dataUrl);
+        img.src = dataUrl;
+      });
+    }
+
+    function syncMerchCategorySelect(selectedValue = '') {
+      const select = document.getElementById('merchCategoryInput');
+      if (!select) return;
+      const list = merchCategories.length ? merchCategories : ['T-shirts'];
+      select.innerHTML = list.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+      select.value = selectedValue && list.includes(selectedValue) ? selectedValue : list[0];
+    }
+
+    function openMerchModal(existing = null) { return;
+      const modal = document.getElementById('merchFormModal');
+      const form = document.getElementById('merchForm');
+      document.getElementById('merchFormErrorMsg').classList.add('hidden');
+      syncMerchCategorySelect(existing ? existing.category : '');
+      if (existing) {
+        document.getElementById('merchModalTitle').textContent = 'Edit Merchandise';
+        document.getElementById('merchIdInput').value = existing.id;
+        document.getElementById('merchNameInput').value = existing.name;
+        document.getElementById('merchCategoryInput').value = existing.category || merchCategories[0] || 'T-shirts';
+        document.getElementById('merchPriceInput').value = Number(existing.price) || 0;
+        document.getElementById('merchDescInput').value = existing.description || '';
+        pendingMerchImageDataUrl = existing.image || FALLBACK_SVG;
+        document.getElementById('merchDropPlaceholder').classList.add('hidden');
+        document.getElementById('merchPreviewWrapper').classList.remove('hidden');
+        document.getElementById('merchImagePreview').src = pendingMerchImageDataUrl;
+      } else {
+        document.getElementById('merchModalTitle').textContent = 'Add Merchandise';
+        form.reset();
+        document.getElementById('merchIdInput').value = '';
+        syncMerchCategorySelect('');
+        pendingMerchImageDataUrl = '';
+        document.getElementById('merchImagePreview').src = '';
+        document.getElementById('merchPreviewWrapper').classList.add('hidden');
+        document.getElementById('merchDropPlaceholder').classList.remove('hidden');
+      }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      renderIcons();
+    }
+
+    function closeMerchModal() {
+      const modal = document.getElementById('merchFormModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function sanitizeExternalUrl(rawUrl, fallbackUrl) {
+      const trimmed = String(rawUrl || '').trim();
+      if (!trimmed) return fallbackUrl;
+      const candidate = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+      try {
+        const parsed = new URL(candidate);
+        if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return fallbackUrl;
+        const host = parsed.hostname.toLowerCase();
+        const allowed =
+          host === 'facebook.com' ||
+          host.endsWith('.facebook.com') ||
+          host === 'fb.com' ||
+          host.endsWith('.fb.com') ||
+          host === 'm.me' ||
+          host.endsWith('.m.me');
+        return allowed ? parsed.toString() : fallbackUrl;
+      } catch {
+        return fallbackUrl;
+      }
+    }
+
+    function escapeHtml(str = '') {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const text = document.getElementById('toastText');
+      if (!toast || !text) return;
+      text.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    function openProjectDB() {
+      if (!('indexedDB' in window)) return Promise.reject(new Error('IndexedDB unavailable'));
+      if (!projectDbPromise) {
+        projectDbPromise = new Promise((resolve, reject) => {
+          const req = indexedDB.open(DB_NAME, DB_VERSION);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(DB_STORE)) db.createObjectStore(DB_STORE);
+            if (!db.objectStoreNames.contains(PROFILE_STORE)) db.createObjectStore(PROFILE_STORE);
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error || new Error('IndexedDB open error'));
+        });
+      }
+      return projectDbPromise;
+    }
+
+    async function readStoreValue(key, fallback) {
+      try {
+        const db = await openProjectDB();
+        return await new Promise((resolve) => {
+          const tx = db.transaction(DB_STORE, 'readonly');
+          const req = tx.objectStore(DB_STORE).get(key);
+          req.onsuccess = () => resolve(req.result ?? fallback);
+          req.onerror = () => resolve(fallback);
+        });
+      } catch {
+        return fallback;
+      }
+    }
+
+    async function saveStudioData() { return; // Public site is read-only; edit via SYVRA App
+      try {
+        const db = await openProjectDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(DB_STORE, 'readwrite');
+          const store = tx.objectStore(DB_STORE);
+          store.put(projects, STORAGE_KEY);
+          store.put(merchItems, MERCH_KEY);
+          store.put(commissions, COMM_KEY);
+          store.put(orderInquiries, INQUIRY_KEY);
+          store.put(categories, CAT_KEY);
+          store.put(merchCategories, MERCH_CAT_KEY);
+          store.put(storeSettings, STORE_SETTINGS_KEY);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
+          localStorage.setItem(STORE_SETTINGS_KEY, JSON.stringify(storeSettings));
+        } catch {}
+      }
+    }
+
+    async function loadStudioData() {
+      const savedProjects = await readStoreValue(STORAGE_KEY, null);
+      if (Array.isArray(savedProjects)) {
+        projects = savedProjects;
+      } else {
+        try {
+          const legacy = localStorage.getItem(STORAGE_KEY);
+          if (legacy) projects = JSON.parse(legacy) || [...DEFAULT_PROJECTS];
+        } catch {}
+      }
+
+      const savedMerch = await readStoreValue(MERCH_KEY, null);
+      if (Array.isArray(savedMerch) && savedMerch.length) merchItems = savedMerch;
+
+      const savedComm = await readStoreValue(COMM_KEY, null);
+      if (Array.isArray(savedComm)) commissions = savedComm;
+
+      const savedInq = await readStoreValue(INQUIRY_KEY, null);
+      if (Array.isArray(savedInq)) orderInquiries = savedInq;
+
+      const savedCats = await readStoreValue(CAT_KEY, null);
+      if (Array.isArray(savedCats) && savedCats.length) categories = savedCats;
+      const savedMerchCats = await readStoreValue(MERCH_CAT_KEY, null);
+      if (Array.isArray(savedMerchCats) && savedMerchCats.length) merchCategories = savedMerchCats;
+
+      const savedStore = await readStoreValue(STORE_SETTINGS_KEY, null);
+      if (savedStore && typeof savedStore === 'object') {
+        storeSettings = {
+          fbPageUrl: sanitizeExternalUrl(savedStore.fbPageUrl, DEFAULT_STORE_SETTINGS.fbPageUrl),
+          fbMessengerUrl: sanitizeExternalUrl(savedStore.fbMessengerUrl, DEFAULT_STORE_SETTINGS.fbMessengerUrl),
+          orderNote: String(savedStore.orderNote || DEFAULT_STORE_SETTINGS.orderNote)
+        };
+      }
+
+      try {
+        const db = await openProjectDB();
+        const savedProfile = await new Promise((resolve) => {
+          const tx = db.transaction(PROFILE_STORE, 'readonly');
+          const req = tx.objectStore(PROFILE_STORE).get('owner');
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        });
+        if (savedProfile) ownerProfile = { ...DEFAULT_PROFILE, ...savedProfile };
+      } catch {}
+    }
+
+    async function saveOwnerProfile() { return; // Public site is read-only; edit via SYVRA App
+      try {
+        const db = await openProjectDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(PROFILE_STORE, 'readwrite');
+          tx.objectStore(PROFILE_STORE).put(ownerProfile, 'owner');
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+        showToast('Profile saved successfully.');
+      } catch {
+        showToast('Could not save profile.');
+      }
+    }
+
+    function renderOwnerProfile() {
+      document.getElementById('profileNameInput').value = ownerProfile.name;
+      document.getElementById('profileRoleInput').value = ownerProfile.role;
+      document.getElementById('profileLocationInput').value = ownerProfile.location;
+      document.getElementById('profileAboutInput').value = ownerProfile.about;
+      document.getElementById('profileSkillsInput').value = ownerProfile.skills;
+      document.getElementById('profileNameHeading').textContent = ownerProfile.name;
+      document.getElementById('profileRoleHeading').textContent = ownerProfile.role;
+      if (ownerProfile.image) document.getElementById('profileAvatar').src = ownerProfile.image;
+    }
+
+    function syncCategorySelect(selectedValue = '') {
+      const select = document.getElementById('projectCategoryInput');
+      if (!select) return;
+      const list = categories.length ? categories : ['Brand Identity'];
+      select.innerHTML = list.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+      if (selectedValue && list.includes(selectedValue)) {
+        select.value = selectedValue;
+      } else {
+        select.value = list[0];
+      }
+    }
+
+    function applyStoreLinksUI(selectedProduct = null) {
+      const fbUrl = sanitizeExternalUrl(storeSettings.fbPageUrl, DEFAULT_STORE_SETTINGS.fbPageUrl);
+      const msgUrl = sanitizeExternalUrl(storeSettings.fbMessengerUrl, DEFAULT_STORE_SETTINGS.fbMessengerUrl);
+      const note = (storeSettings.orderNote || DEFAULT_STORE_SETTINGS.orderNote).trim();
+
+      const noteEl = document.getElementById('storeOrderNoteText');
+      if (noteEl) noteEl.textContent = note;
+      const fbFooter = document.getElementById('storeFbPageLink');
+      const msgFooter = document.getElementById('storeMessengerLink');
+      if (fbFooter) fbFooter.href = fbUrl;
+      if (msgFooter) msgFooter.href = msgUrl;
+
+      const fbModal = document.getElementById('modalFbPageLink');
+      const msgModal = document.getElementById('modalMessengerLink');
+      const summaryEl = document.getElementById('prodModalOrderSummary');
+      if (fbModal) fbModal.href = fbUrl;
+      if (msgModal) msgModal.href = msgUrl;
+      if (summaryEl) {
+        summaryEl.textContent = selectedProduct
+          ? `Ordering ${selectedProduct.name} (₱${Number(selectedProduct.price).toLocaleString()}) • ${note}`
+          : `Quick Facebook Checkout • ${note}`;
+      }
+    }
+
+    function setSlide(index) {
+      currentSlide = (index + 3) % 3;
+      const track = document.getElementById('carouselTrack');
+      if (track) track.style.transform = `translateX(-${currentSlide * 100}%)`;
+      document.querySelectorAll('.dot-btn').forEach((dot, i) => {
+        dot.classList.toggle('bg-limeAccent', i === currentSlide);
+        dot.classList.toggle('w-6', i === currentSlide);
+        dot.classList.toggle('bg-creamBg/35', i !== currentSlide);
+        dot.classList.toggle('w-2.5', i !== currentSlide);
+      });
+    }
+
+    function openDrawer() {
+      const overlay = document.getElementById('drawerOverlay');
+      const backdrop = document.getElementById('drawerBackdrop');
+      const panel = document.getElementById('drawerPanel');
+      if (!overlay || !backdrop || !panel) return;
+      overlay.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        backdrop.classList.remove('opacity-0');
+        panel.classList.remove('translate-x-full');
+      });
+    }
+
+    function closeDrawer() {
+      const overlay = document.getElementById('drawerOverlay');
+      const backdrop = document.getElementById('drawerBackdrop');
+      const panel = document.getElementById('drawerPanel');
+      if (!overlay || !backdrop || !panel) return;
+      backdrop.classList.add('opacity-0');
+      panel.classList.add('translate-x-full');
+      setTimeout(() => overlay.classList.add('hidden'), 260);
+    }
+
+    function showProfilePage() {
+      closeDrawer();
+      document.getElementById('overview').classList.add('hidden');
+      document.getElementById('studioTabBar').classList.add('hidden');
+      document.getElementById('portfolioMain').classList.add('hidden');
+      document.getElementById('storeSection').classList.add('hidden');
+      document.getElementById('commissionsSection').classList.add('hidden');
+      document.querySelector('footer').classList.add('hidden');
+      document.getElementById('profilePage').classList.remove('hidden');
+      renderIcons();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setStudioTab(tab) {
+      activeStudioTab = tab;
+      document.getElementById('profilePage').classList.add('hidden');
+      document.getElementById('overview').classList.remove('hidden');
+      document.getElementById('studioTabBar').classList.remove('hidden');
+      document.querySelector('footer').classList.remove('hidden');
+
+      document.getElementById('portfolioMain').classList.toggle('hidden', tab !== 'portfolio');
+      document.getElementById('storeSection').classList.toggle('hidden', tab !== 'store');
+      document.getElementById('commissionsSection').classList.toggle('hidden', tab !== 'commissions');
+
+      document.querySelectorAll('.studio-tab-btn').forEach((btn) => {
+        const active = btn.dataset.studioTab === tab;
+        btn.className = `studio-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm transition shrink-0 ${
+          active
+            ? 'font-bold bg-oliveBase text-creamBg shadow'
+            : 'font-semibold bg-creamCard text-inkDark border border-oliveBase/15 hover:bg-oliveBase/10'
+        }`;
+      });
+
+      if (tab === 'portfolio') renderProjects();
+      if (tab === 'store') renderStore();
+      if (tab === 'commissions') renderCommissions();
+      
+      renderIcons();
+    }
+
+    function renderProjects() {
+      const grid = document.getElementById('projectsGrid');
+      const emptyState = document.getElementById('emptyState');
+      const filterBar = document.getElementById('portfolioFilterPills');
+
+      if (filterBar) {
+        const pills = ['All', ...categories];
+        filterBar.innerHTML = pills
+          .map(
+            (cat) =>
+              `<button type="button" data-pcat="${escapeHtml(cat)}" class="px-3 py-1 rounded-full text-xs font-semibold transition ${
+                activePortfolioCategory === cat
+                  ? 'bg-oliveBase text-creamBg'
+                  : 'bg-creamCard text-inkDark border border-oliveBase/15'
+              }">${escapeHtml(cat)}</button>`
+          )
+          .join('');
+      }
+
+      const visible =
+        activePortfolioCategory === 'All'
+          ? projects
+          : projects.filter((p) => (p.category || 'Brand Identity') === activePortfolioCategory);
+
+      document.getElementById('worksCount').textContent = String(visible.length);
+
+      if (!visible.length) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        renderIcons();
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = visible
+        .map(
+          (proj) => `
+        <article data-project-id="${escapeHtml(proj.id)}" class="project-card group relative aspect-square rounded-2xl overflow-hidden bg-creamCard border border-oliveBase/15 shadow-sm hover:shadow-xl cursor-pointer transition">
+          <img src="${proj.image}" alt="${escapeHtml(proj.title)}" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='${FALLBACK_SVG}'" />
+          <button type="button" aria-label="Inspect ${escapeHtml(proj.title)}" class="absolute top-3 right-3 w-8 h-8 rounded-lg bg-oliveDark/75 text-creamBg flex items-center justify-center border border-creamBg/20 pointer-events-none">
+            <span data-syvra-icon="maximize-2"></span>
+          </button>
+          <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-oliveDark/90 via-oliveDark/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
+            <p class="text-[10px] font-semibold uppercase tracking-wider text-limeSoft">${escapeHtml(proj.category || 'Artwork')}</p>
+            <p class="text-xs sm:text-sm font-bold text-creamBg truncate">${escapeHtml(proj.title)}</p>
+          </div>
+        </article>
+      `
+        )
+        .join('');
+      renderIcons();
+    }
+
+    function renderStore() {
+      const cats = ['All', ...merchCategories];
+      const pillsEl = document.getElementById('storeCategoryPills');
+      pillsEl.innerHTML = cats
+        .map(
+          (c) =>
+            `<button type="button" data-scat="${escapeHtml(c)}" class="px-3 py-1 rounded-full text-xs font-semibold ${
+              activeStoreCategory === c ? 'bg-oliveBase text-creamBg' : 'bg-creamCard text-inkDark border border-oliveBase/15'
+            }">${escapeHtml(c)}</button>`
+        )
+        .join('');
+
+      const list = activeStoreCategory === 'All' ? merchItems : merchItems.filter((m) => m.category === activeStoreCategory);
+      document.getElementById('storeGrid').innerHTML = list
+        .map(
+          (m) => `
+        <article data-merch-id="${escapeHtml(m.id)}" class="merch-card rounded-2xl overflow-hidden bg-creamCard border border-oliveBase/15 shadow-sm hover:shadow-xl cursor-pointer transition flex flex-col">
+          <img src="${m.image}" alt="${escapeHtml(m.name)}" class="w-full aspect-square object-cover" onerror="this.onerror=null;this.src='${FALLBACK_SVG}'" />
+          <div class="p-4 flex-1 flex flex-col justify-between">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-limeAccent">${escapeHtml(m.category)}</span>
+              <h3 class="font-display text-base font-bold text-inkDark mt-0.5">${escapeHtml(m.name)}</h3>
+              <p class="text-xs text-inkMuted mt-1">${escapeHtml(m.description)}</p>
+            </div>
+            <div class="mt-3 flex items-center justify-between gap-2">
+              <p class="font-display text-lg font-extrabold text-oliveBase">₱${Number(m.price).toLocaleString()}</p>
+              
+            </div>
+          </div>
+        </article>
+      `
+        )
+        .join('');
+      applyStoreLinksUI();
+      renderIcons();
+    }
+
+    function openProductModal(id) {
+      const m = merchItems.find((x) => x.id === id);
+      if (!m) return;
+      activeProductId = id;
+      document.getElementById('prodModalTitle').textContent = m.name;
+      const img = document.getElementById('prodModalImg');
+      img.src = m.image;
+      img.onerror = function () {
+        this.onerror = null;
+        this.src = FALLBACK_SVG;
+      };
+      document.getElementById('prodModalCat').textContent = m.category;
+      document.getElementById('prodModalPrice').textContent = `₱${Number(m.price).toLocaleString()}`;
+      document.getElementById('prodModalDesc').textContent = m.description;
+      document.getElementById('orderInquiryForm').reset();
+      applyStoreLinksUI(m);
+      const modal = document.getElementById('productModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      renderIcons();
+    }
+
+    function closeProductModal() {
+      const modal = document.getElementById('productModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderCommissions() {
+      document.getElementById('commissionTrackerList').innerHTML = commissions
+        .map(
+          (c) => `
+        <div class="rounded-2xl bg-creamCard border border-oliveBase/15 p-4 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <p class="font-display font-bold text-sm text-inkDark">${escapeHtml(c.client)} • ${escapeHtml(c.service)}</p>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-oliveBase text-creamBg">${escapeHtml(c.status)}</span>
+          </div>
+          <p class="text-xs text-inkMuted">${escapeHtml(c.brief)}</p>
+          <p class="text-[11px] text-oliveBase font-semibold">Budget: ${escapeHtml(c.budget || 'TBD')} • Due: ${escapeHtml(c.deadline || 'Flexible')}</p>
+        </div>
+      `
+        )
+        .join('');
+    }
+
+    function renderAdmin() { return;
+      document.getElementById('adminCategoryChips').innerHTML = categories
+        .map(
+          (cat) => `
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-oliveBase text-creamBg text-xs font-semibold">
+            ${escapeHtml(cat)}
+            ${categories.length > 1 ? `<button type="button" data-remove-cat="${escapeHtml(cat)}" aria-label="Remove ${escapeHtml(cat)}" class="text-limeSoft hover:text-white">×</button>` : ''}
+          </span>
+        `
+        )
+        .join('');
+
+      document.getElementById('adminMerchCategoryChips').innerHTML = merchCategories
+        .map(
+          (cat) => `
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-oliveBase text-creamBg text-xs font-semibold">
+            ${escapeHtml(cat)}
+            ${merchCategories.length > 1 ? `<button type="button" data-remove-mcat="${escapeHtml(cat)}" aria-label="Remove ${escapeHtml(cat)}" class="text-limeSoft hover:text-white">×</button>` : ''}
+          </span>
+        `
+        )
+        .join('');
+
+      document.getElementById('adminProjectsList').innerHTML = projects.length
+        ? projects
+            .map(
+              (p) => `
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-white/75 rounded-xl px-3 py-2 border border-oliveBase/15">
+              <div class="min-w-0">
+                <p class="text-xs font-bold text-inkDark truncate">${escapeHtml(p.title)}</p>
+                <p class="text-[11px] text-inkMuted">${escapeHtml(p.category || 'Brand Identity')}</p>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-admin-edit-proj="${escapeHtml(p.id)}" class="px-2.5 py-1 rounded-lg bg-oliveBase text-creamBg text-xs font-bold">Edit</button>
+                <button type="button" data-admin-del-proj="${escapeHtml(p.id)}" class="px-2.5 py-1 rounded-lg bg-red-700 text-white text-xs font-bold">Delete</button>
+              </div>
+            </div>
+          `
+            )
+            .join('')
+        : '<p class="text-xs text-inkMuted">No portfolio projects yet.</p>';
+
+      document.getElementById('adminFbPageInput').value = storeSettings.fbPageUrl;
+      document.getElementById('adminMessengerInput').value = storeSettings.fbMessengerUrl;
+      document.getElementById('adminOrderNoteInput').value = storeSettings.orderNote;
+
+      document.getElementById('adminMerchList').innerHTML = merchItems
+        .map(
+          (m) => `
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-white/75 rounded-xl px-3 py-2 border border-oliveBase/15">
+          <div class="flex items-center gap-2 min-w-0">
+            <img src="${m.image}" alt="${escapeHtml(m.name)}" class="w-10 h-10 rounded-lg object-cover bg-creamCard shrink-0" onerror="this.onerror=null;this.src='${FALLBACK_SVG}'" />
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-inkDark truncate">${escapeHtml(m.name)}</p>
+              <p class="text-[10px] text-inkMuted">${escapeHtml(m.category)}</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <input type="number" data-price-id="${escapeHtml(m.id)}" value="${Number(m.price)}" class="w-20 px-2 py-1 rounded-lg border border-oliveBase/20 text-xs font-semibold" />
+            <button type="button" data-save-price="${escapeHtml(m.id)}" class="px-2.5 py-1 rounded-lg bg-oliveBase text-creamBg text-xs font-bold">Save</button>
+            
+            <button type="button" data-del-merch="${escapeHtml(m.id)}" class="px-2.5 py-1 rounded-lg bg-red-700 text-white text-xs font-bold">Del</button>
+          </div>
+        </div>
+      `
+        )
+        .join('');
+
+      const statuses = ['Pending', 'In Review', 'In Progress', 'Completed'];
+      document.getElementById('adminCommissionList').innerHTML = commissions
+        .map(
+          (c) => `
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-white/75 rounded-xl px-3 py-2.5 border border-oliveBase/15">
+          <div>
+            <p class="text-xs font-bold text-inkDark">${escapeHtml(c.client)} — ${escapeHtml(c.service)}</p>
+            <p class="text-[11px] text-inkMuted">${escapeHtml(c.contact)}</p>
+          </div>
+          <select data-comm-status="${escapeHtml(c.id)}" class="px-2.5 py-1.5 rounded-lg border border-oliveBase/20 text-xs font-semibold bg-creamBg">
+            ${statuses.map((s) => `<option value="${s}" ${c.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+          </select>
+        </div>
+      `
+        )
+        .join('');
+    }
+
+    function openProjectModal(existing = null) { return;
+      const modal = document.getElementById('projectFormModal');
+      const form = document.getElementById('projectForm');
+      document.getElementById('formErrorMsg').classList.add('hidden');
+      if (existing) {
+        document.getElementById('formModalTitle').textContent = 'Edit Project';
+        document.getElementById('projectIdInput').value = existing.id;
+        document.getElementById('projectTitleInput').value = existing.title;
+        syncCategorySelect(existing.category || 'Brand Identity');
+        document.getElementById('projectDescInput').value = existing.description || '';
+        pendingImageDataUrl = existing.image;
+        document.getElementById('dropZonePlaceholder').classList.add('hidden');
+        document.getElementById('imagePreviewWrapper').classList.remove('hidden');
+        document.getElementById('imagePreview').src = existing.image;
+      } else {
+        document.getElementById('formModalTitle').textContent = 'Add New Project';
+        form.reset();
+        syncCategorySelect('');
+        document.getElementById('projectIdInput').value = '';
+        pendingImageDataUrl = '';
+        document.getElementById('imagePreview').src = '';
+        document.getElementById('imagePreviewWrapper').classList.add('hidden');
+        document.getElementById('dropZonePlaceholder').classList.remove('hidden');
+      }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      renderIcons();
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('projectFormModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openLightbox(id) {
+      const proj = projects.find((p) => p.id === id);
+      if (!proj) return;
+      activeLightboxId = id;
+      const img = document.getElementById('lightboxImg');
+      img.src = proj.image;
+      img.onerror = function () {
+        this.onerror = null;
+        this.src = FALLBACK_SVG;
+      };
+      document.getElementById('lightboxCategory').textContent = proj.category || 'Artwork';
+      document.getElementById('lightboxTitle').textContent = proj.title;
+      document.getElementById('lightboxDesc').textContent = proj.description || 'No description provided.';
+      const modal = document.getElementById('lightboxModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      renderIcons();
+    }
+
+    function closeLightbox() {
+      activeLightboxId = null;
+      const modal = document.getElementById('lightboxModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Document-level event delegation so buttons stay responsive across re-renders
+    document.addEventListener('click', async (e) => {
+      const target = e.target;
+
+      const tabBtn = target.closest('[data-studio-tab]');
+      if (tabBtn) {
+        setStudioTab(tabBtn.dataset.studioTab);
+        return;
+      }
+
+      const drawerTabBtn = target.closest('[data-drawer-tab]');
+      if (drawerTabBtn) {
+        closeDrawer();
+        setStudioTab(drawerTabBtn.dataset.drawerTab);
+        return;
+      }
+
+      const dotBtn = target.closest('.dot-btn');
+      if (dotBtn) {
+        setSlide(Number(dotBtn.dataset.slide));
+        return;
+      }
+
+      const pcatBtn = target.closest('[data-pcat]');
+      if (pcatBtn) {
+        activePortfolioCategory = pcatBtn.dataset.pcat;
+        renderProjects();
+        return;
+      }
+
+      const scatBtn = target.closest('[data-scat]');
+      if (scatBtn) {
+        activeStoreCategory = scatBtn.dataset.scat;
+        renderStore();
+        return;
+      }
+
+      const projCard = target.closest('[data-project-id]');
+      if (projCard) {
+        openLightbox(projCard.dataset.projectId);
+        return;
+      }
+
+      const editMerchBtn = target.closest('[data-edit-merch]');
+      if (editMerchBtn) {
+        e.stopPropagation();
+        const item = merchItems.find((m) => m.id === editMerchBtn.dataset.editMerch);
+        if (item) openMerchModal(item);
+        return;
+      }
+
+      const merchCard = target.closest('[data-merch-id]');
+      if (merchCard) {
+        openProductModal(merchCard.dataset.merchId);
+        return;
+      }
+
+      const removeCatBtn = target.closest('[data-remove-cat]');
+      if (removeCatBtn) {
+        const cat = removeCatBtn.dataset.removeCat;
+        categories = categories.filter((c) => c !== cat);
+        if (activePortfolioCategory === cat) activePortfolioCategory = 'All';
+        await saveStudioData();
+        
+        renderProjects();
+        showToast('Category removed.');
+        return;
+      }
+
+      const removeMerchCatBtn = target.closest('[data-remove-mcat]');
+      if (removeMerchCatBtn) {
+        const cat = removeMerchCatBtn.dataset.removeMcat;
+        merchCategories = merchCategories.filter((c) => c !== cat);
+        if (activeStoreCategory === cat) activeStoreCategory = 'All';
+        await saveStudioData();
+        
+        renderStore();
+        showToast('Merch category removed.');
+        return;
+      }
+
+      const delMerchBtn = target.closest('[data-del-merch]');
+      if (delMerchBtn) {
+        merchItems = merchItems.filter((m) => m.id !== delMerchBtn.dataset.delMerch);
+        await saveStudioData();
+        
+        renderStore();
+        showToast('Merchandise deleted.');
+        return;
+      }
+
+      const editProjBtn = target.closest('[data-admin-edit-proj]');
+      if (editProjBtn) {
+        const proj = projects.find((p) => p.id === editProjBtn.dataset.adminEditProj);
+        if (proj) openProjectModal(proj);
+        return;
+      }
+
+      const delProjBtn = target.closest('[data-admin-del-proj]');
+      if (delProjBtn) {
+        projects = projects.filter((p) => p.id !== delProjBtn.dataset.adminDelProj);
+        await saveStudioData();
+        
+        renderProjects();
+        showToast('Project deleted.');
+        return;
+      }
+
+      const savePriceBtn = target.closest('[data-save-price]');
+      if (savePriceBtn) {
+        const id = savePriceBtn.dataset.savePrice;
+        const input = document.querySelector(`[data-price-id="${id}"]`);
+        const val = Math.max(0, Number(input?.value) || 0);
+        merchItems = merchItems.map((m) => (m.id === id ? { ...m, price: val } : m));
+        await saveStudioData();
+        renderStore();
+        showToast('Merchandise price updated.');
+        return;
+      }
+
+      const actionEl = target.closest('[data-action]');
+      if (!actionEl) return;
+
+      const action = actionEl.dataset.action;
+      if (action === 'prev-slide') setSlide(currentSlide - 1);
+      else if (action === 'next-slide') setSlide(currentSlide + 1);
+      else if (action === 'open-drawer') openDrawer();
+      else if (action === 'close-drawer') closeDrawer();
+      else if (action === 'open-add-project') openProjectModal();
+      else if (action === 'drawer-add-project') {
+        closeDrawer();
+        setTimeout(() => openProjectModal(), 180);
+      } else if (action === 'show-profile') showProfilePage();
+      else if (action === 'show-dashboard') setStudioTab(activeStudioTab);
+      else if (action === 'close-project-modal') closeProjectModal();
+      else if (action === 'close-product-modal') closeProductModal();
+      else if (action === 'open-add-merch') openMerchModal();
+      else if (action === 'close-merch-modal') closeMerchModal();
+      else if (action === 'edit-current-merch') {
+        const item = merchItems.find((m) => m.id === activeProductId);
+        closeProductModal();
+        if (item) openMerchModal(item);
+      } else if (action === 'remove-merch-preview') {
+        e.stopPropagation();
+        pendingMerchImageDataUrl = '';
+        document.getElementById('merchFileInput').value = '';
+        document.getElementById('merchImagePreview').src = '';
+        document.getElementById('merchPreviewWrapper').classList.add('hidden');
+        document.getElementById('merchDropPlaceholder').classList.remove('hidden');
+      } else if (action === 'close-lightbox') closeLightbox();
+      else if (action === 'remove-preview') {
+        e.stopPropagation();
+        pendingImageDataUrl = '';
+        document.getElementById('projectFileInput').value = '';
+        document.getElementById('imagePreview').src = '';
+        document.getElementById('imagePreviewWrapper').classList.add('hidden');
+        document.getElementById('dropZonePlaceholder').classList.remove('hidden');
+      } else if (action === 'edit-lightbox-project') {
+        const proj = projects.find((p) => p.id === activeLightboxId);
+        closeLightbox();
+        if (proj) openProjectModal(proj);
+      } else if (action === 'delete-lightbox-project') {
+        if (!activeLightboxId) return;
+        projects = projects.filter((p) => p.id !== activeLightboxId);
+        await saveStudioData();
+        renderProjects();
+        
+        closeLightbox();
+        showToast('Project deleted.');
+      } else if (action === 'add-category') {
+        const input = document.getElementById('newCategoryInput');
+        const val = (input?.value || '').trim();
+        if (!val || categories.includes(val)) return;
+        categories.push(val);
+        input.value = '';
+        await saveStudioData();
+        
+        renderProjects();
+        showToast('Category added.');
+      } else if (action === 'add-merch-category') {
+        const input = document.getElementById('newMerchCategoryInput');
+        const val = (input?.value || '').trim();
+        if (!val || merchCategories.includes(val)) return;
+        merchCategories.push(val);
+        input.value = '';
+        await saveStudioData();
+        
+        renderStore();
+        showToast('Merch category added.');
+      } else if (action === 'reset-demo') {
+        projects = [...DEFAULT_PROJECTS];
+        merchItems = [...DEFAULT_MERCH];
+        commissions = [...DEFAULT_COMMISSIONS];
+        categories = ['Brand Identity', 'Illustration', 'Editorial', '3D & Motion', 'Photography'];
+        merchCategories = ['T-shirts', 'Caps', 'Windbreaker jackets'];
+        storeSettings = { ...DEFAULT_STORE_SETTINGS };
+        activePortfolioCategory = 'All';
+        activeStoreCategory = 'All';
+        await saveStudioData();
+        renderProjects();
+        renderStore();
+        renderCommissions();
+        
+        closeDrawer();
+        showToast('Demo studio data restored.');
+      }
+    });
+
+    document.addEventListener('change', async (e) => {
+      const target = e.target;
+
+      if (target.id === 'merchFileInput' && target.files?.[0]) {
+        const file = target.files[0];
+        if (!file.type.startsWith('image/')) {
+          showToast('Please select a valid image file.');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = async (ev) => {
+          pendingMerchImageDataUrl = await compressImageDataUrl(ev.target.result, 900, 0.78);
+          document.getElementById('merchDropPlaceholder').classList.add('hidden');
+          document.getElementById('merchPreviewWrapper').classList.remove('hidden');
+          document.getElementById('merchImagePreview').src = pendingMerchImageDataUrl;
+        };
+        reader.readAsDataURL(file);
+        return;
+      }
+
+      if (target.id === 'projectFileInput' && target.files?.[0]) {
+        const file = target.files[0];
+        if (!file.type.startsWith('image/')) {
+          showToast('Please select a valid image file.');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          pendingImageDataUrl = ev.target.result;
+          document.getElementById('dropZonePlaceholder').classList.add('hidden');
+          document.getElementById('imagePreviewWrapper').classList.remove('hidden');
+          document.getElementById('imagePreview').src = pendingImageDataUrl;
+        };
+        reader.readAsDataURL(file);
+        return;
+      }
+
+      if (target.id === 'commRefFile' && target.files?.[0]) {
+        const file = target.files[0];
+        if (!file.type.startsWith('image/')) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          pendingCommRefDataUrl = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+        return;
+      }
+
+      if (target.id === 'profileImageInput' && target.files?.[0]) {
+        const file = target.files[0];
+        if (!file.type.startsWith('image/')) {
+          showToast('Please choose an image file.');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = async (ev) => {
+          ownerProfile.image = ev.target.result;
+          renderOwnerProfile();
+          await saveOwnerProfile();
+        };
+        reader.readAsDataURL(file);
+        return;
+      }
+
+      const commSelect = target.closest('[data-comm-status]');
+      if (commSelect) {
+        const id = commSelect.dataset.commStatus;
+        commissions = commissions.map((c) => (c.id === id ? { ...c, status: commSelect.value } : c));
+        await saveStudioData();
+        renderCommissions();
+        showToast('Commission status updated.');
+      }
+    });
+
+    document.addEventListener('submit', async (e) => {
+      const form = e.target;
+
+      if (form.id === 'projectForm') {
+        e.preventDefault();
+        const title = document.getElementById('projectTitleInput').value.trim();
+        const category = document.getElementById('projectCategoryInput').value;
+        const description = document.getElementById('projectDescInput').value.trim();
+        const existingId = document.getElementById('projectIdInput').value;
+        const err = document.getElementById('formErrorMsg');
+
+        if (!pendingImageDataUrl) {
+          err.textContent = 'Please upload or drop a project image first.';
+          err.classList.remove('hidden');
+          return;
+        }
+
+        if (existingId) {
+          projects = projects.map((p) =>
+            p.id === existingId ? { ...p, title, category, description, image: pendingImageDataUrl } : p
+          );
+          showToast('Project updated.');
+        } else {
+          projects.unshift({
+            id: 'proj-' + Date.now(),
+            title,
+            category,
+            description,
+            image: pendingImageDataUrl
+          });
+          showToast('Project added to SYVRA.');
+        }
+
+        await saveStudioData();
+        renderProjects();
+        
+        closeProjectModal();
+        return;
+      }
+
+      if (form.id === 'merchForm') {
+        e.preventDefault();
+        const existingId = document.getElementById('merchIdInput').value;
+        const name = document.getElementById('merchNameInput').value.trim();
+        const category = document.getElementById('merchCategoryInput').value;
+        const price = Math.max(0, Number(document.getElementById('merchPriceInput').value) || 0);
+        const description = document.getElementById('merchDescInput').value.trim();
+        const err = document.getElementById('merchFormErrorMsg');
+
+        const existingItem = existingId ? merchItems.find((m) => m.id === existingId) : null;
+        const image = pendingMerchImageDataUrl || (existingItem ? existingItem.image : '');
+        if (!image) {
+          err.textContent = 'Please upload a T-shirt / product photo first.';
+          err.classList.remove('hidden');
+          return;
+        }
+
+        if (existingId) {
+          merchItems = merchItems.map((m) =>
+            m.id === existingId ? { ...m, name, category, price, description, image } : m
+          );
+          showToast('Merchandise photo & price updated.');
+        } else {
+          merchItems.unshift({
+            id: 'm-' + Date.now(),
+            name,
+            category,
+            price,
+            description,
+            image
+          });
+          showToast('Merchandise added to SYVRA Store.');
+        }
+
+        await saveStudioData();
+        renderStore();
+        
+        closeMerchModal();
+        return;
+      }
+
+      if (form.id === 'orderInquiryForm') {
+        e.preventDefault();
+        const prod = merchItems.find((m) => m.id === activeProductId);
+        orderInquiries.unshift({
+          id: 'ord-' + Date.now(),
+          product: prod ? prod.name : 'SYVRA item',
+          name: document.getElementById('inquiryName').value.trim(),
+          contact: document.getElementById('inquiryContact').value.trim()
+        });
+        await saveStudioData();
+        closeProductModal();
+        showToast(`Order inquiry sent for ${prod ? prod.name : 'SYVRA item'}.`);
+        return;
+      }
+
+      if (form.id === 'commissionForm') {
+        e.preventDefault();
+        const newComm = {
+          id: 'c-' + Date.now(),
+          client: document.getElementById('commClientName').value.trim(),
+          contact: document.getElementById('commContact').value.trim(),
+          service: document.getElementById('commService').value,
+          budget: document.getElementById('commBudget').value.trim(),
+          deadline: document.getElementById('commDeadline').value,
+          brief: document.getElementById('commBrief').value.trim(),
+          status: 'Pending',
+          refImage: pendingCommRefDataUrl
+        };
+        pendingCommRefDataUrl = '';
+        form.reset();
+        await saveStudioData();
+        renderCommissions();
+        
+        showToast('Commission request submitted.');
+        return;
+      }
+
+      if (form.id === 'adminStoreLinksForm') {
+        e.preventDefault();
+        storeSettings = {
+          fbPageUrl: sanitizeExternalUrl(document.getElementById('adminFbPageInput').value, DEFAULT_STORE_SETTINGS.fbPageUrl),
+          fbMessengerUrl: sanitizeExternalUrl(document.getElementById('adminMessengerInput').value, DEFAULT_STORE_SETTINGS.fbMessengerUrl),
+          orderNote: (document.getElementById('adminOrderNoteInput').value || DEFAULT_STORE_SETTINGS.orderNote).trim()
+        };
+        await saveStudioData();
+        applyStoreLinksUI();
+        renderIcons();
+        showToast('Facebook & Messenger store links saved.');
+        return;
+      }
+
+      if (form.id === 'profileForm') {
+        e.preventDefault();
+        ownerProfile = {
+          name: document.getElementById('profileNameInput').value.trim() || DEFAULT_PROFILE.name,
+          role: document.getElementById('profileRoleInput').value.trim(),
+          location: document.getElementById('profileLocationInput').value.trim(),
+          about: document.getElementById('profileAboutInput').value.trim(),
+          skills: document.getElementById('profileSkillsInput').value.trim(),
+          image: ownerProfile.image
+        };
+        renderOwnerProfile();
+        await saveOwnerProfile();
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      const dropZone = document.getElementById('dropZone');
+      const fileInput = document.getElementById('projectFileInput');
+      if (dropZone && fileInput) {
+        dropZone.addEventListener('click', (e) => {
+          if (!e.target.closest('#removePreviewBtn')) fileInput.click();
+        });
+        ['dragenter', 'dragover'].forEach((evt) =>
+          dropZone.addEventListener(evt, (e) => {
+            e.preventDefault();
+            dropZone.classList.add('border-limeAccent', 'bg-limeAccent/10');
+          })
+        );
+        ['dragleave', 'drop'].forEach((evt) =>
+          dropZone.addEventListener(evt, (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('border-limeAccent', 'bg-limeAccent/10');
+          })
+        );
+        dropZone.addEventListener('drop', (e) => {
+          const f = e.dataTransfer?.files?.[0];
+          if (f && f.type.startsWith('image/')) {
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+              pendingImageDataUrl = ev.target.result;
+              document.getElementById('dropZonePlaceholder').classList.add('hidden');
+              document.getElementById('imagePreviewWrapper').classList.remove('hidden');
+              document.getElementById('imagePreview').src = pendingImageDataUrl;
+            };
+            reader.readAsDataURL(f);
+          }
+        });
+      }
+
+      document.getElementById('lightboxModal')?.addEventListener('click', (e) => {
+        if (e.target.id === 'lightboxModal') closeLightbox();
+      });
+      const merchDropZone = document.getElementById('merchDropZone');
+      const merchFileInput = document.getElementById('merchFileInput');
+      if (merchDropZone && merchFileInput) {
+        merchDropZone.addEventListener('click', (e) => {
+          if (!e.target.closest('[data-action="remove-merch-preview"]')) merchFileInput.click();
+        });
+      }
+      document.getElementById('merchFormModal')?.addEventListener('click', (e) => {
+        if (e.target.id === 'merchFormModal') closeMerchModal();
+      });
+      document.getElementById('productModal')?.addEventListener('click', (e) => {
+        if (e.target.id === 'productModal') closeProductModal();
+      });
+
+      await loadStudioData();
+      if (typeof SYVRA_PUBLISHED_DATA !== 'undefined' && SYVRA_PUBLISHED_DATA.forcePublishedCatalog) {
+        if (SYVRA_PUBLISHED_DATA.storeSettings) {
+          storeSettings = {
+            fbPageUrl: sanitizeExternalUrl(SYVRA_PUBLISHED_DATA.storeSettings.fbPageUrl, DEFAULT_STORE_SETTINGS.fbPageUrl),
+            fbMessengerUrl: sanitizeExternalUrl(SYVRA_PUBLISHED_DATA.storeSettings.fbMessengerUrl, DEFAULT_STORE_SETTINGS.fbMessengerUrl),
+            orderNote: String(SYVRA_PUBLISHED_DATA.storeSettings.orderNote || DEFAULT_STORE_SETTINGS.orderNote)
+          };
+        }
+        if (SYVRA_PUBLISHED_DATA.profile) {
+          ownerProfile = { ...DEFAULT_PROFILE, ...SYVRA_PUBLISHED_DATA.profile, image: ownerProfile.image || '' };
+        }
+      }
+      syncCategorySelect('');
+      renderOwnerProfile();
+      applyStoreLinksUI();
+      setSlide(0);
+      setStudioTab('portfolio');
+      renderStore();
+      renderCommissions();
+      
+      renderIcons();
+    });
+  </script>
+</body>
+</html>
